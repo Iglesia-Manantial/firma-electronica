@@ -45,7 +45,7 @@
   function enviar() {
     const dataURL = canvas.toDataURL("image/png");
 
-    fetch("PEGAR_AQUI_URL_SCRIPT", {
+    fetch("https://script.google.com/macros/s/AKfycbyvZHwx0u-UW7RhXiU8g0zUHiAkQyMQR24rWGNopQeT0P6Cwjzsr0DoxxVmiIg0Exgc/exec", {
       method: "POST",
       body: JSON.stringify({
         nombre: nombre.value,
