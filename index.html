@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Firma Electrónica</title>
+  <style>
+    body { font-family: Arial; }
+    canvas { border: 2px solid #333; }
+  </style>
+</head>
+<body>
+
+<h2>Firma Electrónica</h2>
+
+<input id="nombre" placeholder="Nombre completo"><br><br>
+<input id="correo" placeholder="Correo electrónico"><br><br>
+
+<canvas id="firma" width="500" height="200"></canvas><br><br>
+
+<button onclick="limpiar()">Limpiar</button>
+<button onclick="enviar()">Enviar</button>
+
+<script>
+  const canvas = document.getElementById("firma");
+  const ctx = canvas.getContext("2d");
+  let dibujando = false;
+
+  canvas.addEventListener("mousedown", e => {
+    dibujando = true;
+    ctx.moveTo(e.offsetX, e.offsetY);
+  });
+
+  canvas.addEventListener("mousemove", e => {
+    if (!dibujando) return;
+    ctx.lineTo(e.offsetX, e.offsetY);
+    ctx.stroke();
+  });
+
+  canvas.addEventListener("mouseup", () => dibujando = false);
+
+  function limpiar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function enviar() {
+    const dataURL = canvas.toDataURL("image/png");
+
+    fetch("PEGAR_AQUI_URL_SCRIPT", {
+      method: "POST",
+      body: JSON.stringify({
+        nombre: nombre.value,
+        correo: correo.value,
+        firma: dataURL
+      })
+    })
+    .then(() => alert("Firma enviada correctamente"))
+    .catch(() => alert("Error al enviar"));
+  }
+</script>
+
+</body>
+</html>
